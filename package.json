@@ -1,0 +1,24 @@
+{
+  "name": "velzx-web-spider",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VELZX Web Spider \u2014 adaptation layer over projectdiscovery/katana (MIT) for Termux: ASCII spider TUI, SQLite storage, local API, search/export.",
+  "type": "module",
+  "license": "MIT",
+  "author": "VELZX AI",
+  "upstream": {
+    "name": "projectdiscovery/katana",
+    "url": "https://github.com/projectdiscovery/katana",
+    "license": "MIT",
+    "commit": "4c88cd24322b6b189a0230ec01bdff0e8554f1cc"
+  },
+  "bin": {
+    "velzx-spider": "bin/velzx-spider"
+  },
+  "scripts": {
+    "build:engine": "bash scripts/build-engine.sh",
+    "test": "node --test test/",
+    "api": "node src/cli.js api",
+    "fixture": "python3 -m http.server 8899 --bind 127.0.0.1 --directory test/fixture-site"
+  }
+}

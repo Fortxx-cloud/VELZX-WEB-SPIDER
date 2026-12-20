@@ -1,0 +1,8 @@
+# VELZX-WEB-SPIDER
+# The upstream engine is a submodule-style directory kept as a plain clone (not a submodule):
+# upstream/katana is unmodified third-party code, MIT, see NOTICE.md.
+upstream/katana/
+data/
+node_modules/
+*.log
+data/tmp/
