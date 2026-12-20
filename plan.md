@@ -1,6 +1,6 @@
 # VELZX-WEB-SPIDER — plan
 
-STATUS: IN_PROGRESS
+STATUS: DONE (adaptasi terpasang & teruji; repo GitHub dibuat)
 
 ## Objective
 Menjalankan mesin crawler matang (projectdiscovery/katana, MIT) di Termux sebagai
@@ -49,3 +49,16 @@ Config Hermes, gateway, routing, proyek VELZX lain, backup lama.
 - RAM Android: mode standar saja (tanpa `-headless`).
 - `-resume` katana butuh file resume.cfg dari SIGINT.
 - Rate limit situs publik: gunakan `-rl` kecil saat uji.
+
+## Hasil (evidence)
+- Engine: katana v1.9.0 dibangun dari source tanpa patch (binary 130 MB, `upstream/katana/bin/katana`).
+- Test: `node --test test/` → 14 pass / 0 fail.
+- Crawl fixture lokal: 6 halaman (5×200, 1×404), edges 5, tersimpan di SQLite + FTS5.
+- Crawl situs publik (books.toscrape.com): 34 halaman, 25×200, 9 error, 639 KB, 17,2 dtk.
+- Pause (SIGSTOP) → halaman berhenti bertambah; resume (SIGCONT) → lanjut; stop (SIGINT)
+  → checkpoint `~/.config/katana/resume-*.cfg` tertulis; `resumeFromCheckpoint()` lanjut crawl (4→7 halaman).
+- API 127.0.0.1:8787: /health, POST /runs, /runs, /runs/:id/stats, /pages, /search (FTS5,
+  tahan input `' OR 1=1 --`), /export (csv/jsonl/json), POST pause/resume/stop — semua diuji via curl.
+- TUI: 4 frame berurutan semuanya unik, pose kaki bergantian, statistik tumbuh 2→7→11 halaman.
+- GitHub: https://github.com/Fortxx-cloud/VELZX-WEB-SPIDER (commit cb94e2e, upstream + NOTICE + LICENSE).
+- Menunggu user (unattended): set topics & homepage repo via `gh api` diblokir policy.
